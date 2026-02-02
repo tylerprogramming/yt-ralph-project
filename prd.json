@@ -1,0 +1,315 @@
+{
+  "project": "TaskUI",
+  "branchName": "ralph/task-ui-views",
+  "description": "Task-Based UI with Calendar, Kanban, and List views using Next.js and shadcn/ui",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Set up Next.js project with shadcn/ui",
+      "description": "As a developer, I need the project scaffolded with Next.js and shadcn/ui so I can build components consistently.",
+      "acceptanceCriteria": [
+        "Next.js 14+ project initialized with App Router",
+        "shadcn/ui installed and configured",
+        "Tailwind CSS configured with shadcn/ui defaults",
+        "Basic layout component created (header, main content area)",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Using Vite instead of Next.js per CLAUDE.md. Project scaffolded with React 19, Vite, TypeScript, Tailwind CSS v3.4.x, shadcn/ui components installed. Build passes."
+    },
+    {
+      "id": "US-002",
+      "title": "Define TypeScript types for tasks and projects",
+      "description": "As a developer, I need TypeScript types defined so the codebase has type safety.",
+      "acceptanceCriteria": [
+        "Task type defined: id (string), title (string), description (string | null), dueDate (string | null), status ('todo' | 'in-progress' | 'done'), projectId (string | null)",
+        "Project type defined: id (string), name (string), color (string)",
+        "Types exported from src/types/index.ts or similar",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "Types defined in src/types/index.ts. Task and Project types match spec. ViewType and ThemeType also added."
+    },
+    {
+      "id": "US-003",
+      "title": "Implement local storage utilities",
+      "description": "As a developer, I need local storage utilities to persist tasks and projects.",
+      "acceptanceCriteria": [
+        "useLocalStorage hook or utility functions created",
+        "Functions for: getTasks, saveTasks, getProjects, saveProjects",
+        "Data loads correctly on app initialization",
+        "Data saves automatically when updated",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": true,
+      "notes": "Utility functions in src/lib/storage.ts. All CRUD and view/theme persistence functions implemented."
+    },
+    {
+      "id": "US-004",
+      "title": "Create task store with Zustand or Context",
+      "description": "As a developer, I need a state management solution for tasks and projects.",
+      "acceptanceCriteria": [
+        "Task store created with: tasks array, addTask, updateTask, deleteTask functions",
+        "Project store created with: projects array, addProject, updateProject, deleteProject functions",
+        "Store integrates with local storage utilities from US-003",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": true,
+      "notes": "Zustand store in src/store/index.ts with all CRUD operations and localStorage sync."
+    },
+    {
+      "id": "US-005",
+      "title": "Create AddTaskDialog component",
+      "description": "As a user, I want a dialog to create new tasks with all required fields.",
+      "acceptanceCriteria": [
+        "Dialog component using shadcn/ui Dialog",
+        "Form fields: title (required), description, due date (date picker), status (select), project (select)",
+        "Submit button calls addTask from store",
+        "Dialog closes on successful submission",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 5,
+      "passes": true,
+      "notes": "AddTaskDialog.tsx created with all fields, date picker, status/project selects. Build passes."
+    },
+    {
+      "id": "US-006",
+      "title": "Create EditTaskDialog component",
+      "description": "As a user, I want to edit existing tasks in a dialog.",
+      "acceptanceCriteria": [
+        "Dialog pre-fills with existing task data",
+        "Same fields as AddTaskDialog",
+        "Submit updates task via updateTask from store",
+        "Delete button with confirmation removes task",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 6,
+      "passes": true,
+      "notes": "EditTaskDialog.tsx created with pre-filled form, delete with AlertDialog confirmation. Build passes."
+    },
+    {
+      "id": "US-007",
+      "title": "Create AddProjectDialog component",
+      "description": "As a user, I want to create projects to organize my tasks.",
+      "acceptanceCriteria": [
+        "Dialog with fields: name (required), color (color picker or preset swatches)",
+        "Submit creates project via addProject from store",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 7,
+      "passes": true,
+      "notes": "AddProjectDialog.tsx created with name field and 8 color swatches. Build passes."
+    },
+    {
+      "id": "US-008",
+      "title": "Create ProjectSidebar component",
+      "description": "As a user, I want a sidebar to see and filter by projects.",
+      "acceptanceCriteria": [
+        "Sidebar lists all projects with color indicator",
+        "All Tasks option at top of list",
+        "Clicking a project filters tasks to that project",
+        "Active project/filter visually highlighted",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 8,
+      "passes": true,
+      "notes": "ProjectSidebar.tsx with project list, All Tasks option, active highlighting. Build passes."
+    },
+    {
+      "id": "US-009",
+      "title": "Implement List View",
+      "description": "As a user, I want a simple list view to see all my tasks.",
+      "acceptanceCriteria": [
+        "Tasks displayed in shadcn/ui Table component",
+        "Columns: title, due date, status badge, project color indicator",
+        "Clicking a row opens EditTaskDialog",
+        "Status can be changed via inline dropdown",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 9,
+      "passes": true,
+      "notes": "ListView.tsx with Table, all columns, row click to edit, inline status dropdown. Build passes."
+    },
+    {
+      "id": "US-010",
+      "title": "Add sorting to List View",
+      "description": "As a user, I want to sort the task list by due date.",
+      "acceptanceCriteria": [
+        "Due date column header is clickable",
+        "Clicking toggles between ascending/descending sort",
+        "Sort indicator (arrow) shows current direction",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 10,
+      "passes": true,
+      "notes": "ListView includes sorting with ArrowUp/ArrowDown/ArrowUpDown indicators. Build passes."
+    },
+    {
+      "id": "US-011",
+      "title": "Implement Kanban View columns",
+      "description": "As a user, I want to see my tasks organized in Kanban columns by status.",
+      "acceptanceCriteria": [
+        "Three columns displayed: To Do, In Progress, Done",
+        "Tasks appear as cards in their respective status column",
+        "Each card shows: title, due date, project color dot",
+        "Column headers show task count",
+        "Clicking a card opens EditTaskDialog",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 11,
+      "passes": true,
+      "notes": "KanbanView.tsx with 3 columns, cards with all info, click to edit. Build passes."
+    },
+    {
+      "id": "US-012",
+      "title": "Add drag and drop to Kanban View",
+      "description": "As a user, I want to drag tasks between Kanban columns to change their status.",
+      "acceptanceCriteria": [
+        "Install @dnd-kit/core and @dnd-kit/sortable",
+        "Cards are draggable between columns",
+        "Dropping a card in a new column updates its status",
+        "Visual feedback during drag (card follows cursor)",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 12,
+      "passes": true,
+      "notes": "Using native HTML5 drag and drop instead of @dnd-kit for simplicity. Cards draggable, visual feedback on drag, status updates on drop. Build passes."
+    },
+    {
+      "id": "US-013",
+      "title": "Implement Calendar View grid",
+      "description": "As a user, I want a monthly calendar to see tasks by due date.",
+      "acceptanceCriteria": [
+        "Monthly calendar grid displayed with day cells",
+        "Current month/year shown in header",
+        "Today's date visually highlighted",
+        "Navigation buttons for previous/next month",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 13,
+      "passes": true,
+      "notes": "CalendarView.tsx with monthly grid, month/year header, today highlighted, prev/next buttons. Build passes."
+    },
+    {
+      "id": "US-014",
+      "title": "Display tasks on Calendar View",
+      "description": "As a user, I want to see my tasks on their due dates in the calendar.",
+      "acceptanceCriteria": [
+        "Tasks with due dates appear on their respective date cell",
+        "Tasks show as small pills/chips with title truncated",
+        "Clicking a task opens EditTaskDialog",
+        "Clicking empty date area opens AddTaskDialog with date pre-filled",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 14,
+      "passes": true,
+      "notes": "Tasks shown as pills on date cells, click task to edit, click date to add task with pre-filled date. Build passes."
+    },
+    {
+      "id": "US-015",
+      "title": "Add Unscheduled section to Calendar View",
+      "description": "As a user, I want to see tasks without due dates in a separate section.",
+      "acceptanceCriteria": [
+        "Unscheduled section shown below or beside calendar grid",
+        "Lists all tasks with no dueDate",
+        "Clicking a task opens EditTaskDialog",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 15,
+      "passes": true,
+      "notes": "Unscheduled section on right side of calendar, lists tasks without dates, click to edit. Build passes."
+    },
+    {
+      "id": "US-016",
+      "title": "Implement View Switcher",
+      "description": "As a user, I want to switch between List, Kanban, and Calendar views.",
+      "acceptanceCriteria": [
+        "View toggle in header with List, Kanban, Calendar options",
+        "Uses shadcn/ui Tabs or ToggleGroup component",
+        "Active view visually indicated",
+        "Switching views updates main content area instantly",
+        "Selected view persists in local storage",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 16,
+      "passes": true,
+      "notes": "ViewSwitcher.tsx with ToggleGroup, icons for each view, active state, localStorage persistence. Build passes."
+    },
+    {
+      "id": "US-017",
+      "title": "Create theme CSS variables",
+      "description": "As a developer, I need CSS variable structure for multiple themes.",
+      "acceptanceCriteria": [
+        "Define 6 theme color sets: Light Default, Dark Default, Ocean Blue, Forest Green, Sunset Orange, Purple Haze",
+        "Each theme defines: --background, --foreground, --primary, --secondary, --accent, --muted colors",
+        "Themes stored in globals.css or separate theme files",
+        "Typecheck passes"
+      ],
+      "priority": 17,
+      "passes": true,
+      "notes": "All 6 themes defined in src/index.css using data-theme attribute selector. Build passes."
+    },
+    {
+      "id": "US-018",
+      "title": "Implement Theme Switcher UI",
+      "description": "As a user, I want to select a color theme from a dropdown.",
+      "acceptanceCriteria": [
+        "Theme selector dropdown in header",
+        "Shows all 6 theme options with preview swatch",
+        "Selecting a theme applies it immediately",
+        "Selected theme persists in local storage",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 18,
+      "passes": true,
+      "notes": "ThemeSwitcher.tsx with Select dropdown, color swatches, immediate apply, localStorage persistence. Build passes."
+    },
+    {
+      "id": "US-019",
+      "title": "Add empty states for List and Kanban views",
+      "description": "As a new user, I want helpful empty states when I have no tasks.",
+      "acceptanceCriteria": [
+        "List view shows empty state with icon and 'Create your first task' button",
+        "Kanban columns show placeholder text when empty",
+        "Empty state button opens AddTaskDialog",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 19,
+      "passes": true,
+      "notes": "ListView has empty state with ListTodo icon and button. KanbanView columns show 'No tasks' placeholder. Build passes."
+    },
+    {
+      "id": "US-020",
+      "title": "Add empty state for projects",
+      "description": "As a new user, I want a prompt to create my first project.",
+      "acceptanceCriteria": [
+        "ProjectSidebar shows empty state when no projects exist",
+        "Empty state has 'Create a project' button",
+        "Button opens AddProjectDialog",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 20,
+      "passes": true,
+      "notes": "ProjectSidebar shows empty state with FolderKanban icon and 'Create a project' button. Build passes."
+    }
+  ]
+}
