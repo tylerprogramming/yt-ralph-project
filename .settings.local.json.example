@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/home/yourname/.claude/plugins/cache/claude-plugins-official/ralph-loop/*/scripts/*.sh:*)",
+    ]
+  },
+  "enabledPlugins": {
+    "ralph-loop@claude-plugins-official": true
+  }
+}
